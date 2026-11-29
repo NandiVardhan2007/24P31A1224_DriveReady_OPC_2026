@@ -1,36 +1,31 @@
-# Day 2: Building Your Own AI Agent (BrightPage Stationery)
+# Day 2 — KPR Organics Multi-Turn Bot
 
-## 📌 Task Overview
-Day 2 focuses on moving from simple prompt completions to designing a robust, domain-specific AI Agent for **BrightPage Stationery & Office Supplies**. The implementation covers few-shot prompting, schema-constrained structured output generation, multi-turn conversation memory, and systematic agent verification.
+## 📌 Overview
+
+Day 2 evolves the KPR Organics assistant into a proper **multi-turn conversational bot** with memory, intent classification, structured order extraction, and a pricing tool — all built for the same KPR Organics domain.
 
 ---
 
-## 🏗️ Key Components & Implementation
+## 🏗️ What's Inside
 
-### 1. Few-Shot Intent Classification
-* Implements a specialized intent classifier using few-shot in-context learning.
-* Categorizes customer queries strictly into one of three standard classes:
-  - `order`: Requests to purchase or reserve items.
-  - `inquiry`: Questions regarding price, availability, or store policies.
-  - `complaint`: Quality defects, missing items, or delivery grievances.
+### 1. Pricing Tool with `@log_call` Decorator
+* `get_total(product, bag_size, bags)` — computes order totals in rupees and validates that the product is in the KPR catalogue.
+* Wrapped with a `log_call` decorator that prints every tool invocation for transparency.
 
-### 2. Structured JSON Order Extraction
-* Parses unstructured conversational messages into a clean, machine-readable JSON schema containing:
-  - `customer_name`
-  - `items` (list of item name and quantity)
-  - `delivery_urgency` (`standard` or `urgent`)
-  - `delivery_location`
-* Cleans code fences and markdown tags to ensure safe downstream system ingestion.
+### 2. Few-Shot Intent Classifier
+* `classify(message)` — labels any customer message as **order**, **question**, or **complaint** using 3-shot in-context examples.
+* Runs at `temperature=0` for deterministic output.
 
-### 3. Stateful Multi-Turn Agent (`StationeryAgent`)
-* LLMs are stateless by default. This agent maintains a conversation history buffer.
-* **Sliding Window Memory:** Uses a configurable `max_turns` boundary to prevent token overflow while preserving recent context.
-* **Error Resilience:** Gracefully catches `RateLimitError`, `APIConnectionError`, and authentication issues.
+### 3. Structured JSON Order Extraction
+* `extract_order(message)` — parses free-text orders into a clean JSON object with keys: `shop_name`, `product`, `bag_size`, `bags`, `address`, `delivery_date`.
+* Returns `null` for fields the customer didn't mention.
 
-### 4. Student's 10% Verification Suite
-* **Temperature Dial Test:** Compares deterministic generation (`T=0.2`) versus creative variability (`T=0.8`).
-* **Hallucination Stress Test:** Ensures the agent strictly enforces catalogue boundaries when asked for unstocked goods (e.g. 3D printer filaments, monitors).
-* **Memory Window Trimming:** Confirms older messages are trimmed once the window limit is exceeded.
+### 4. Stateful Multi-Turn Chat (Sliding Window Memory)
+* `chat(user_text)` — maintains a full conversation `history` list.
+* Keeps only the last `MAX_TURNS = 8` messages to avoid token overflow while preserving recent context.
+
+### 5. Error Resilience
+* Gracefully handles `RateLimitError`, `AuthenticationError`, and `APIConnectionError` with user-friendly messages instead of crashes.
 
 ---
 
@@ -38,32 +33,50 @@ Day 2 focuses on moving from simple prompt completions to designing a robust, do
 
 ```text
 Day-2/
-├── .env.example       # Sample environment template
-├── Day-02.ipynb       # Interactive Colab notebook with interactive UI & widgets
-├── task.py            # Standalone executable Python agent & test runner
-└── README.md          # Documentation and implementation details
+├── .env.example    # Environment variable template
+├── .env            # Your actual key (git-ignored)
+├── task.py         # KPR Organics multi-turn bot (all logic)
+├── test_task.py    # Quick smoke-tests for classify & extract_order
+└── README.md       # This file
 ```
 
 ---
 
-## ⚙️ Setup & Execution
+## ⚙️ Setup & Run
 
 ### 1. Install Dependencies
 ```bash
-pip install -r requirements.txt
-# or individually:
-pip install openai langchain_groq python-dotenv ipywidgets
+pip install openai python-dotenv
 ```
 
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env` (or use the existing key from Day 1):
-```bash
-GROQ_API_KEY=your_actual_groq_api_key_here
+### 2. Configure API Key
+Copy `.env.example` to `.env` and add your Groq API key:
+```env
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
-### 3. Run the Script
+### 3. Run the Bot
 ```bash
 python task.py
 ```
+Type messages and chat with the KPR Organics bot. Type `bye` / `exit` / `quit` to end the session.
 
-Or open and run `Day-02.ipynb` in Google Colab / JupyterLab.
+### 4. Run the Tests
+```bash
+python test_task.py
+```
+Tests the classifier and order extractor with real sample messages.
+
+---
+
+## 🌿 About KPR Organics
+
+| Info | Detail |
+|------|--------|
+| **Products** | Coco-peat · Vermi-compost · Soil-mix |
+| **Bag Sizes** | 20 kg @ ₹100 · 5 kg @ ₹25 (all products) |
+| **Min Order** | 100 bags |
+| **Delivery** | Free across Hyderabad twin cities |
+| **Payment** | UPI or cash on delivery |
+| **Address** | Pragathi Nagar, KPHB, beside DRK College, KPR Infra |
+| **Owner** | K. Palla Reddy — +91 9849549595 |
