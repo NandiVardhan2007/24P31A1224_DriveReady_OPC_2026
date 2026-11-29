@@ -10,13 +10,12 @@ Repository tracking daily tasks, source code, and documentation for the **DriveR
 24P31A1224_DriveReady_OPC_2026/
 ├── Day-1/
 │   ├── .env.example
-│   ├── Day-01.ipynb
 │   ├── task.py
 │   └── README.md
 ├── Day-2/
 │   ├── .env.example
-│   ├── Day-02.ipynb
 │   ├── task.py
+│   ├── test_task.py
 │   └── README.md
 ├── Day-3/
 │   ├── .env.example
@@ -57,8 +56,8 @@ Repository tracking daily tasks, source code, and documentation for the **DriveR
 
 | Day | Topic / Project | Core Concepts | Files |
 | :--- | :--- | :--- | :--- |
-| **Day 1** | Sweet Crumbs Bakery & Prompt Guard | System Prompt Engineering, Groq API, LangChain ChatGroq, Llama Prompt Guard | [`Day-1/`](./Day-1/) |
-| **Day 2** | BrightPage Stationery AI Agent | Few-Shot Intent Classification, Structured JSON Extraction, Multi-Turn Memory Buffer, Error Resilience | [`Day-2/`](./Day-2/) |
+| **Day 1** | KPR Organics Customer Assistant | System Prompt Engineering (ROLE / FACTS / RULES / FORMAT), Groq API, Single-Turn Q&A, Multilingual Replies | [`Day-1/`](./Day-1/) |
+| **Day 2** | KPR Organics Multi-Turn Bot | Few-Shot Intent Classification, Structured JSON Order Extraction, Pricing Tool, Sliding-Window Memory, Error Resilience | [`Day-2/`](./Day-2/) |
 | **Day 3** | Composable LCEL Chains & Evaluation | LCEL (`prompt \| llm \| parser`), `MessagesPlaceholder`, Automated CSV Evaluation, `create_agent` Sneak Peek | [`Day-3/`](./Day-3/) |
 | **Day 4** | Tool-Calling Agents & Persistent Sheets | `@tool` Decorators, Pydantic Schemas, Agent Message Traces, Local CSV Order Logging | [`Day-4/`](./Day-4/) |
 | **Day 5** | Thread Memory & RAG | `InMemorySaver` + `thread_id`, ChromaDB Vector Store, Semantic FAQ Retrieval, PDF RAG Lab | [`Day-5/`](./Day-5/) |
