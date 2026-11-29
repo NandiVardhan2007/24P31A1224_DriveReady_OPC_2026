@@ -35,3 +35,6 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local development sandbox (not pushed to GitHub)
+Agent/
