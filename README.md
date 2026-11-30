@@ -1,6 +1,6 @@
 # 24P31A1224 - DriveReady OPC 2026: Agentic AI Track
 
-Repository tracking daily tasks, source code, and documentation for the **DriveReady OneManCompany (OPC 2026)** bootcamp program.
+Repository tracking daily tasks, source code, and documentation for the **DriveReady OnePersonCompany (OPC 2026)** bootcamp program.
 
 All tasks are unified under our custom enterprise domain: **KPR Organics** — a Hyderabad-based supplier of coco-peat, vermi-compost, and soil-mix for nurseries and plant stores.
 
