@@ -1,49 +1,33 @@
-# Day 3: Composable LCEL Chains, Memory, Prompt Evaluation & Agent Sneak Peek
+# Day 3 — KPR Organics Customer Assistant with LangChain LCEL & Evaluation
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NandiVardhan2007/24P31A1224_DriveReady_OPC_2026/blob/main/Day-3/task.ipynb)
+## 📌 Overview
 
-Comprehensive implementation and technical documentation for **Day 3** of the Agentic AI Workshop.
-
----
-
-## 🎯 Task Overview
-Refactor raw API interactions into composable **LangChain Expression Language (LCEL)** chains using `ChatPromptTemplate`, `MessagesPlaceholder`, and `StrOutputParser`. Systematically evaluate prompt robustness and accuracy against structured CSV test suites, analyze temperature determinism, and preview autonomous tool-using agents (`create_agent`).
-
-- **Primary Notebook:** [`task.ipynb`](./task.ipynb)
-- **Standalone Script:** [`task.py`](./task.py)
-- **Evaluation Test Suites:**
-  - [`tests.csv`](./tests.csv) — Sweet Crumbs Home Bakery (10 validation cases)
-  - [`brightpage_tests.csv`](./brightpage_tests.csv) — BrightPage Stationery & Office Supplies (10 validation cases)
-- **Supported Models:** Google Gemini (`gemini-1.5-flash` / `gemini-3.5-flash-lite`) via `langchain-google-genai` and Groq (`llama-3.3-70b-versatile`) via `langchain-groq`.
+Day 3 refactors the KPR Organics assistant to use **LangChain Expression Language (LCEL)**, dynamic conversation memory via `MessagesPlaceholder`, and an **automated CSV regression testing harness**. It also introduces the architecture of LangChain's `create_agent`.
 
 ---
 
-## 🧠 Core Engineering Concepts
+## 🏗️ What's Inside
 
-### 1. Composable LCEL Chains (`prompt | llm | StrOutputParser()`)
-Instead of manually composing and parsing dictionary messages:
-* **`ChatPromptTemplate.from_messages(...)`**: Structures system prompts, conversational state, and user input.
-* **`MessagesPlaceholder("history")`**: Injects multi-turn chat memory directly into the message chain.
-* **`StrOutputParser()`**: Extracts clean text string content from the model's `AIMessage` output.
+### 1. LangChain Expression Language (LCEL)
+* Replaces raw HTTP / OpenAI boilerplate with a composable pipeline:
+  ```python
+  chain = prompt | llm | StrOutputParser()
+  ```
+* **Java Analogy:** This is identical to Java Streams or Unix pipes:
+  ```java
+  Stream.of(input).map(prompt::format).map(llm::call).map(parser::parse)
+  ```
 
-### 2. Automated Prompt Evaluation Test Harness
-Manual ad-hoc testing misses regressions. By running automated test suites (`tests.csv` and `brightpage_tests.csv`), each customer query is evaluated against expected `must_include` ground truth substrings to calculate an exact pass rate (`passed / total`).
+### 2. Prompt Templates & `MessagesPlaceholder`
+* `ChatPromptTemplate.from_messages(...)` standardizes structured message inputs.
+* `MessagesPlaceholder("history")` injects conversation history dynamically into the prompt stream without manual string concatenation.
 
-### 3. Prompt Optimization Iteration (V1 ➔ V2)
-* **V1 (Baseline):** Standard system prompt outlining inventory and store policies.
-* **V2 (Optimized):** Constrains numerical formats (e.g., removing commas: `Rs 1800`), explicitly establishes boundary rules (e.g., specifying `local city limits`), and enforces strict conciseness.
+### 3. Automated CSV Regression Testing
+* `run_tests("tests.csv")` reads test cases from a CSV file.
+* Each test runs in an isolated thread (`history: []`) and verifies that required keywords (`must_include`) are present in the model's answer.
 
-### 4. Temperature & Output Stability (`0.3` vs `1.0`)
-* **`temperature=0.3`**: Produces consistent, deterministic outputs essential for factual business inquiries, prices, and refund rules.
-* **`temperature=1.0`**: Increases creative variation, which introduces wording drift and inconsistency across test runs.
-
-### 5. Architectural Decision Framework
-
-| Business Task (BrightPage Stationery) | Selected Approach | Architectural Rationale |
-| :--- | :--- | :--- |
-| Calculate cart subtotal, 10% discount, & delivery fee | **Plain Code** | Deterministic arithmetic — exact, zero latency, zero token cost. |
-| Classify message as `order`, `inquiry`, or `complaint` | **One LLM Call** | Single-step natural language understanding without requiring tools. |
-| Check inventory, compute bulk pricing, and log order | **Agent** | Multi-step reasoning where the model dynamically decides tool calls. |
+### 4. Sneak Peek: `create_agent`
+* Previews LangChain's built-in agent runner `create_agent(model=llm, tools=[], system_prompt=SYSTEM)`.
 
 ---
 
@@ -51,34 +35,39 @@ Manual ad-hoc testing misses regressions. By running automated test suites (`tes
 
 ```text
 Day-3/
-├── .env.example            # Environment variables template (Gemini / Groq)
-├── brightpage_tests.csv    # 10 test cases for BrightPage Stationery
-├── tests.csv               # 10 test cases for Sweet Crumbs Bakery
-├── task.ipynb              # Interactive Google Colab / Jupyter notebook
-├── task.py                 # Standalone executable test runner & agent preview
-└── README.md               # Technical documentation & implementation details
+├── .env.example    # Environment variable template
+├── .env            # Your Groq API key
+├── tests.csv       # Automated evaluation test cases
+├── task.py         # Complete Day 3 implementation
+└── README.md       # Documentation & study notes
 ```
 
 ---
 
-## ⚙️ Setup & Execution
+## ⚙️ Setup & Run
 
-### 1. Install Dependencies
-```bash
-pip install langchain langchain-core langchain-google-genai langchain-groq python-dotenv
-```
-
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env` and configure your API key:
-```bash
-GOOGLE_API_KEY=your_gemini_api_key_here
-# or
+### 1. Configure API Key
+Ensure `.env` contains your key:
+```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-### 3. Run the Verification Script
+### 2. Run
 ```bash
 python task.py
 ```
+This will:
+1. Run all 6 automated CSV test cases and report pass/fail status.
+2. Run a smoke test with `create_agent`.
+3. Open an interactive multi-turn chat session.
 
-Or open and run [`task.ipynb`](./task.ipynb) in Google Colab.
+---
+
+## 🌿 About KPR Organics
+* **Products:** Coco-peat, Vermi-compost, Soil-mix
+* **Bag Sizes & Pricing:** 20 kg = ₹100, 5 kg = ₹25 (same for all products)
+* **Minimum Order:** 100 bags
+* **Delivery:** Free across Hyderabad twin cities
+* **Payment:** UPI or COD
+* **Location:** Pragathi Nagar, KPHB, Hyderabad (beside DRK College, KPR Infra)
+* **Owner:** K. Palla Reddy (+91 9849549595)

@@ -1,14 +1,16 @@
 question,must_include
-How much is a plum cake?,500
-Do you make eggless cakes?,eggless
-Can I get a cake today evening?,24 hours
-Do you deliver to Kakinada?,check with the owner
-What is the price of 6 cupcakes?,480
-How much does a chocolate cake cost?,650
-Is there an eggless version of the chocolate cake?,eggless
-What is the total for 1 plum cake and 2 cupcakes?,660
-Do you sell sugar-free cookies?,check with the owner
-What is the total cost of 2 chocolate cakes and 1 plum cake?,1800
-Can I order 2 donuts for tomorrow?,menu
-I'm Sita. Please book 2 plum cakes.,date
-I'm Kiran. Please order 0 cupcakes for 25 Dec.,at least
+What products do you sell?,coco
+What is the minimum order quantity?,100
+How much does a 20kg bag of vermi-compost cost?,100
+What is the price of a 5kg bag of soil mix?,25
+Do you deliver to Secunderabad?,free
+Is delivery free across Hyderabad?,free
+Where is your store located?,Pragathi Nagar
+Who is the owner of KPR Organics?,Palla Reddy
+What is the contact phone number?,9849549595
+Who should I contact if bags arrive damaged?,9849549595
+What payment methods do you accept?,UPI
+Can you give me a discount on 500 bags?,owner
+Can you guarantee delivery tomorrow morning at 10 AM?,owner
+Do you sell chocolate cakes?,owner
+What are the benefits of your products?,growth

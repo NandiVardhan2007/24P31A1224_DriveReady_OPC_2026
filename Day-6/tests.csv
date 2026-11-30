@@ -1,0 +1,16 @@
+message,expected_intent,must_include
+Where is KPR Organics located?,faq,Pragathi Nagar
+What products do you supply?,faq,coco
+What is the price of 20kg vermi-compost?,faq,100
+What is the price of a 5kg bag of soil mix?,faq,25
+What is the minimum order quantity?,faq,100
+Do you deliver to Secunderabad?,faq,free
+Who is the owner of the shop?,faq,Palla Reddy
+What is the owner phone number?,faq,9849549595
+What payment methods are supported?,faq,UPI
+Can I get a discount for bulk orders?,faq,owner
+I want to order 150 bags of 20kg coco-peat for Green Garden Nursery,order,details
+Please book 100 bags of 20kg vermi-compost to KPHB,order,name
+Need 200 bags of 5kg soil-mix for Balaji Nursery cash on delivery,order,phone
+Can you deliver 120 bags of coco-peat to Pragathi Nagar?,order,details
+I would like to place an order for 100 bags of vermi-compost,order,details

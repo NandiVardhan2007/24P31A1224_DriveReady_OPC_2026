@@ -36,5 +36,6 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Local development sandbox (not pushed to GitHub)
+# Local development sandbox and temporary session assets
 Agent/
+temp/
