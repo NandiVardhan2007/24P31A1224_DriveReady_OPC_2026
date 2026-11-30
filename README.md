@@ -46,9 +46,7 @@ All tasks are unified under our custom enterprise domain: **KPR Organics** — a
 └── README.md
 ```
 
-> **Note:** The `Agent/` directory (local development sandbox) and `temp/` directory (session downloads) are excluded via `.gitignore`.
-
----
+```
 
 ## 🗓️ Daily Tasks Summary
 
