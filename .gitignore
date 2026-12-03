@@ -12,7 +12,7 @@ venv/
 env/
 .Python
 pip-wheel-metadata/
-
+Days/
 # Jupyter
 .ipynb_checkpoints/
 

@@ -42,6 +42,25 @@ All tasks are unified under our custom enterprise domain: **KPR Organics** — a
 │   ├── kpr_organics_orders.csv
 │   ├── task.py
 │   └── README.md
+├── Day-7/
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── tools.py
+│   ├── graph.py
+│   ├── app.py
+│   ├── task.py
+│   ├── test_graph.py
+│   └── README.md
+├── Day-8/
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── tools.py
+│   ├── agents.py
+│   ├── team.py
+│   ├── app.py
+│   ├── task.py
+│   ├── test_team.py
+│   └── README.md
 ├── .gitignore
 └── README.md
 ```
@@ -56,6 +75,8 @@ All tasks are unified under our custom enterprise domain: **KPR Organics** — a
 | **Day 4** | KPR Organics Tool-Calling Agent | `@tool` Decorators, Pydantic Schema Validation (`KPROrder`), Local CSV Order Logging, Google Sheets Fallback | [`Day-4/`](./Day-4/) |
 | **Day 5** | KPR Organics Thread Memory & RAG | `InMemorySaver` Checkpointer (`thread_id`), ChromaDB Vector Store Knowledge Retrieval, 15-Question RAG Test Harness | [`Day-5/`](./Day-5/) |
 | **Day 6** | KPR Organics LangGraph Workflow | `StateGraph`, Intent Router Node, Focused Specialist Agents (`faq_agent`, `order_agent`), 15-Question Router Evaluation | [`Day-6/`](./Day-6/) |
+| **Day 7** | KPR Organics HITL Approval Graph | LangGraph `interrupt()` & `Command(resume=...)`, `InMemorySaver`, Pydantic `KPROrder`, Safe CSV Persistence | [`Day-7/`](./Day-7/) |
+| **Day 8** | KPR Organics AI Workforce Team | Supervisor Routing, Sales + Marketing + Operations Workers, Persistent ChromaDB FAQ, `recursion_limit`, `team.log` | [`Day-8/`](./Day-8/) |
 
 ---
 
@@ -86,7 +107,7 @@ All tasks are unified under our custom enterprise domain: **KPR Organics** — a
    ```
 
 3. **Configure API Keys:**
-   - In each day's directory (`Day-1/` through `Day-6/`), copy `.env.example` to `.env` and insert your Groq API key:
+   - In each day's directory (`Day-1/` through `Day-8/`), copy `.env.example` to `.env` and insert your Groq API key:
      ```env
      GROQ_API_KEY=your_groq_api_key_here
      ```
